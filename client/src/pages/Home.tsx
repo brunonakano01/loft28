@@ -9,6 +9,8 @@ import { useState, useEffect, useRef } from "react";
 import { MapView } from "@/components/Map";
 
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv";
+// Self-hosted media, served from client/public/media
+const MEDIA = "/media";
 const LIVING_OVERHEAD = `${CDN}/20260131_180958_9eb80035.webp`;
 const VID_LIVING_NEW = `${CDN}/20260131_181312_trimmed_4017ef57.mp4`;
 const LIVING_WIDE = `${CDN}/living_1_4156b509_4b8cab64.webp`;
@@ -45,20 +47,20 @@ const LAVABO_1 = `${CDN}/20250115_001910_31d1d6f4.webp`;
 const LAVABO_2 = `${CDN}/Screenshot2026-03-29at10.08.07PM_76128877.png`;
 const LAVABO_3 = `${CDN}/20250115_002121_ffdf52a5.webp`;
 const VID_LAVABO = `${CDN}/20260131_201844_017fe1d2.mp4`;
-const LAVABO_4 = `${CDN}/20250115_002529_13b7a77e.webp`;
+const LAVABO_4 = `${MEDIA}/20250115_002529.webp`;
 
 // Closet photo (in banheiro)
 const CLOSET_PHOTO = `${CDN}/bath_entry_1aff020c.webp`;
 
 // Videos — pool
-const VID_POOL_1 = `${CDN}/20260131_171311_ea5890fa.mp4`;
+const VID_POOL_1 = `${MEDIA}/20260131_171311.mp4`;
 const VID_POOL_2 = `${CDN}/20260131_171637_ae51dd15.mp4`;
 const VID_POOL_3 = `${CDN}/20260131_171653_5323a880.mp4`;
 
 // Videos — living
 const VID_LIVING_1 = `${CDN}/20260131_180822_trimmed_c255ee21.mp4`;
 const VID_LIVING_2 = `${CDN}/20260131_181226_9fddaa18.mp4`;
-const VID_LIVING_3 = `${CDN}/20260131_181240_trimmed_72e5d46e.mp4`;
+const VID_LIVING_3 = `${MEDIA}/20260131_181240.mp4`;
 const VID_LIVING_4 = `${CDN}/20260131_181820_90fc2493.mp4`;
 
 // Video — hero (original, no halftone)
@@ -131,7 +133,7 @@ const SECTIONS: Array<{
     text: "Cozinha integrada com vitrais coloridos e bancada de madeira. Porta pivotante para o jardim.",
     media: [
       { type: "photo", src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/loft_35mm__cozinha3_34b791ae.webp", col: "left", matchHeight: true },
-      { type: "photo", src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/20250205_131854_196582d1.webp", col: "right", matchHeight: true },
+      { type: "photo", src: `${MEDIA}/20250205_131854.webp`, col: "right", matchHeight: true },
     ],
     matchHeightColumns: "1fr 2fr",
   },
@@ -152,7 +154,7 @@ const SECTIONS: Array<{
     title: "Área de Trabalho",
     text: "Mesa ampla, cavalete e luz natural. Espaço tranquilo no primeiro andar.",
     media: [
-      { type: "photo", src: `${CDN}/Made-this-wooden-chair-with-Marcio--a-craftsman-based-in-Paraty--Rio-de-Janeiro.-For-generations-2_9dffe3c3.jpg`, col: "left", matchHeight: true },
+      { type: "photo", src: `${MEDIA}/Made-this-wooden-chair-with-Marcio--a-craftsman-based-in-Paraty--Rio-de-Janeiro.-For-generations-2.jpg`, col: "left", matchHeight: true },
       { type: "photo", src: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/20260131_185953_384947eb.webp", col: "right", matchHeight: true },
     ],
     matchHeightColumns: "1fr 2fr",
@@ -164,7 +166,7 @@ const SECTIONS: Array<{
     text: "Cama de madeira, piso escuro, luz baixa. Simples e confortável.",
     media: [
       { type: "photo", src: `${CDN}/bed_1_55822281.jpg`, col: "left", matchHeight: true },
-      { type: "video", src: `${CDN}/20260131_185218_bdbbe179.mp4`, col: "right", matchHeight: true },
+      { type: "photo", src: `${MEDIA}/20260131_185218.webp`, col: "right", matchHeight: true },
     ],
     matchHeightColumns: "2fr 1fr",
   },
@@ -174,7 +176,7 @@ const SECTIONS: Array<{
     title: "Banheiro",
     text: "Azulejo terracota, box de vidro e pia de cerâmica com torneira preta. Madeira clara nos armários.",
     media: [
-      { type: "video", src: `${CDN}/20260131_191501_351a7cfd.mp4`, col: "left", matchHeight: true },
+      { type: "video", src: `${MEDIA}/20260131_191501.mp4`, col: "left", matchHeight: true },
       { type: "photo", src: `${CDN}/bath_1_eefb8db5.jpg`, col: "right", matchHeight: true },
     ],
     matchHeightColumns: "1fr 2fr",
@@ -1351,13 +1353,13 @@ function InfoSection() {
           <div style={{ marginTop: "2.5rem", marginBottom: "3rem" }}>
             <div className="nearby-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1rem" }}>
               {[
-                { name: "Noriyuki Sushi Bar", desc: "Japão contemporâneo no Granjardim", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/eRfKieGEUDPP_fcb48e75.jpg" },
-                { name: "Vendinha Bar e Cozinha", desc: "Cozinha brasileira contemporânea", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/RMA1axwbVtCb_24598957.jpg" },
-                { name: "Shopping Granja Vianna", desc: "Moda, lazer e gastronomia", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/l6AGW2Rnnvhu_a19d8b28.jpg" },
-                { name: "Pizzaria Basílica", desc: "Pizza artesanal em forno a lenha", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/basilica_restaurant_ab8e8c12.jpg" },
-                { name: "Colégio Rio Branco", desc: "Educação de excelência na Granja Vianna", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/colegio_rio_branco_2938c070.jpg" },
-                { name: "Shopping Square", desc: "Compras e entretenimento", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/l6AGW2Rnnvhu_a19d8b28.jpg" },
-                { name: "Padaria Deola", desc: "Pão artesanal e confeitaria", img: "https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/basilica_restaurant_ab8e8c12.jpg" },
+                { name: "Noriyuki Sushi Bar", desc: "Japão contemporâneo no Granjardim", img: `${MEDIA}/noriyuki-sushi-bar.webp` },
+                { name: "Vendinha Bar e Cozinha", desc: "Cozinha brasileira contemporânea", img: `${MEDIA}/vendinha-bar-e-cozinha.webp` },
+                { name: "Shopping Granja Vianna", desc: "Moda, lazer e gastronomia", img: `${MEDIA}/shopping-granja-vianna.webp` },
+                { name: "Pizzaria Basílica", desc: "Pizza artesanal em forno a lenha", img: `${MEDIA}/pizzaria-basilica.webp` },
+                { name: "Colégio Rio Branco", desc: "Educação de excelência na Granja Vianna", img: `${MEDIA}/colegio-rio-branco.webp` },
+                { name: "Shopping Square", desc: "Compras e entretenimento", img: `${MEDIA}/shopping-square.webp` },
+                { name: "Padaria Deola", desc: "Pão artesanal e confeitaria", img: `${MEDIA}/padaria-deola.webp` },
               ].map((place, i) => (
                 <div key={i} style={{ overflow: "hidden" }}>
                   <div style={{ height: "200px", overflow: "hidden", marginBottom: "0.8rem" }}>
@@ -1372,6 +1374,7 @@ function InfoSection() {
                 </div>
               ))}
             </div>
+            <p style={{ fontFamily: "'Rubik', sans-serif", fontSize: "0.72rem", fontWeight: 300, color: "#2a2620", opacity: 0.6, margin: "1.2rem 0 0 0" }}>Fotos: BaresSP, Vendinha, Shopping Granja Vianna, Pizzaria Basílica, Colégio Rio Branco, Bella Granja Imóveis e Dona Deôla.</p>
           </div>
 
           {/* Property specs with SVG icons — now shown above intro text */}

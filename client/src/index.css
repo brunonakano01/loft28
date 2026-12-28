@@ -5,7 +5,7 @@
   font-family: 'Highway Gothic';
   font-style: normal;
   font-weight: 400;
-  src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/HighwayGothic_2b0f444b.TTF') format('truetype');
+  src: url('/fonts/HighwayGothic.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -13,7 +13,7 @@
   font-family: 'Highway Gothic Expanded';
   font-style: normal;
   font-weight: 200;
-  src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/HighwayGothicExpanded_75a9da68.TTF') format('truetype');
+  src: url('/fonts/HighwayGothicExpanded.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -21,7 +21,7 @@
   font-family: 'Nouveau Hippie JNL';
   font-style: normal;
   font-weight: 200;
-  src: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663345609769/fYkaLMssTH4Tfcy8DVGZCv/NouveauHippie_22c900a3.otf') format('opentype');
+  src: url('/fonts/NouveauHippieJNL.ttf') format('truetype');
   font-display: swap;
 }
 
